@@ -1,0 +1,21 @@
+{
+  "name": "vybz-langlauf",
+  "version": "0.1.0",
+  "description": "long-run starter for Claude Code: three commands turn an idea into a spec, a feature list with tests and verified, locally committed progress over many sessions.",
+  "author": {
+    "name": "DailyVYBZ",
+    "url": "https://dailyvybz.com"
+  },
+  "homepage": "https://github.com/DailyVYBZ/vybz-langlauf",
+  "repository": "https://github.com/DailyVYBZ/vybz-langlauf",
+  "license": "MIT",
+  "keywords": [
+    "long-running",
+    "spec",
+    "feature-list",
+    "verification",
+    "testing",
+    "workflow",
+    "cost-control"
+  ]
+}

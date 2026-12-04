@@ -1,0 +1,27 @@
+# Abhängigkeiten und Laufzeit
+node_modules/
+__pycache__/
+.pytest_cache/
+coverage/
+*.log
+
+# Wegwerfordner der Ende-zu-Ende-Tests
+.vybz-e2e/
+tmp/
+
+# Geheimnisse und lokale Einstellungen
+.env
+.env.*
+.claude/settings.local.json
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Übergabe-Notizen und Artefakt-Quellen (lokal, enthalten private Verweise und das DailyVYBZ-Logo)
+HANDOFF.md
+.artefakt/
+
+# Protokolle der Ende-zu-Ende-Läufe (Belege, lokal)
+tests/e2e/logs/

@@ -1,0 +1,235 @@
+{
+  "project": "vybz-langlauf",
+  "language": "de",
+  "current_stage": 1,
+  "test_command": "node --test \"tests/struktur/*.test.mjs\"",
+  "e2e_command": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
+  "settings": {
+    "features_per_run": 1,
+    "max_attempts": 3,
+    "reviewer_model": "sonnet",
+    "report_footer": true
+  },
+  "features": [
+    {
+      "id": "S1-01",
+      "stage": 1,
+      "title": "Plugin-Manifest",
+      "acceptance": "plugin/.claude-plugin/plugin.json ist gültig: name vybz-langlauf, Version 0.1.0, Beschreibung mit Untertitel 'long-run starter for Claude Code', author DailyVYBZ, license MIT, homepage, repository und keywords, kein Feld engines; 'claude plugin validate . --strict' endet mit Exit 0.",
+      "test": "node --test tests/struktur/manifest.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-02",
+      "stage": 1,
+      "title": "Marketplace im selben Repo",
+      "acceptance": ".claude-plugin/marketplace.json im Wurzelordner heißt 'dailyvybz', owner DailyVYBZ, listet vybz-langlauf mit source './plugin' und demselben Namen wie das Manifest; Installation in einem isolierten Konfigurationsordner gelingt mit 'claude plugin marketplace add <Pfad>' und 'claude plugin install vybz-langlauf@dailyvybz'; danach sind /vybz-langlauf:vybz-start, vybz-next und vybz-report verfügbar.",
+      "test": "node --test tests/struktur/marketplace.test.mjs tests/struktur/installation.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-03",
+      "stage": 1,
+      "title": "/vybz-start im leeren Projekt",
+      "acceptance": "Mit einer fertigen Beschreibung in $ARGUMENTS und --yes legt der Befehl ohne Rückfrage SPEC.md (mit Feld Budget), FEATURES.json (gültiges JSON, jede Funktion mit test und passes false), PROGRESS.md, DECISIONS.md und einen CLAUDE.md-Abschnitt an.",
+      "test": "node --test tests/struktur/skills.test.mjs tests/e2e/start-leer.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-04",
+      "stage": 1,
+      "title": "/vybz-start im bestehenden Projekt",
+      "acceptance": "In einem Projekt mit vorhandenem Code, README, CLAUDE.md und eigener SPEC.md bleiben alle vorhandenen Dateien byte-genau erhalten; CLAUDE.md bekommt nur den markierten Abschnitt (zwischen den Markierungen vybz-langlauf:start und vybz-langlauf:end); ein zweiter Aufruf hängt nichts doppelt an; fehlende Vorlagen werden ergänzt.",
+      "test": "node --test tests/e2e/start-bestand.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-05",
+      "stage": 1,
+      "title": "Grill-Me-Befragung",
+      "acceptance": "Der Befehlstext legt fest: höchstens 10 Fragen je Runde, gebündelt, jede mit Empfehlung und kurzem Grund; in bestehenden Projekten erst lesen, dann nur Lücken fragen; ohne Dialog oder mit --yes werden die Empfehlungen als Annahmen mit Grund in DECISIONS.md vermerkt. Bei einer vagen Idee ohne Dialog stehen danach höchstens 10 Annahmen je Runde mit Empfehlung in DECISIONS.md.",
+      "test": "node --test tests/struktur/grill-me.test.mjs tests/e2e/start-vage.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-06",
+      "stage": 1,
+      "title": "Vorlagen Deutsch und Englisch",
+      "acceptance": "templates/de und templates/en enthalten dieselben Dateien mit denselben Überschriften-Ebenen und denselben JSON-Schlüsseln. Eine englische Idee erzeugt englische Dateien, eine deutsche deutsche; --lang de|en geht vor; die Sprache steht danach in FEATURES.json.",
+      "test": "node --test tests/struktur/vorlagen.test.mjs tests/e2e/start-leer.test.mjs tests/e2e/start-bestand.test.mjs tests/e2e/start-vage.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-07",
+      "stage": 1,
+      "title": "Testgerüst je Stack",
+      "acceptance": "Vorlagen für node:test, Vitest, pytest und Playwright (nur auf Wunsch) liegen vor. Eine Node-Idee bekommt node:test, ein Projekt mit vorhandenem Vitest bekommt Vitest, eine Python-Idee pytest; bei anderen Sprachen steht der genannte Testbefehl in FEATURES.json.",
+      "test": "node --test tests/struktur/testgeruest.test.mjs tests/e2e/testgeruest.test.mjs",
+      "passes": true,
+      "attempts": 2,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-08",
+      "stage": 1,
+      "title": "Prüfer-Agent",
+      "acceptance": "plugin/agents/verifier.md: model sonnet, tools Read, Grep, Glob, Bash, disallowedTools Write, Edit, NotebookEdit. /vybz-next startet ihn als vybz-langlauf:verifier ohne Modell-Parameter und wartet auf das Urteil. Er bekommt nur Funktions-ID, SPEC und Abnahmetext, führt den Test selbst aus und antwortet BESTANDEN oder NICHT BESTANDEN mit Belegen. Eine absichtlich unfertige Funktion lehnt er ab; nach seinem Lauf ist git status unverändert, sonst gilt das Urteil nicht.",
+      "test": "node --test tests/struktur/pruefer.test.mjs tests/e2e/pruefer-ablehnung.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-09",
+      "stage": 1,
+      "title": "/vybz-next baut und committet",
+      "acceptance": "Ohne Rückfrage wird die erste offene Funktion der aktuellen Stufe umgesetzt, getestet und vom Prüfer bestätigt; erst dann passes true und verified_by gesetzt, PROGRESS.md ergänzt und ein lokaler Commit mit genau den Dateien dieser Funktion angelegt. Es wird nie gepusht; ohne Git-Repo wird lokal git init ausgeführt.",
+      "test": "node --test tests/e2e/next-erfolg.test.mjs",
+      "passes": true,
+      "attempts": 2,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-10",
+      "stage": 1,
+      "title": "Kostenbremse",
+      "acceptance": "settings.features_per_run und settings.max_attempts werden eingehalten. Eine Funktion mit unerfüllbarem Test stoppt nach 3 Versuchen: passes bleibt false, attempts ist 3, PROGRESS.md enthält einen Stopp-Bericht mit Grund und Vorschlag. Die SPEC-Vorlage hat das Feld Budget.",
+      "test": "node --test tests/struktur/bremse.test.mjs tests/e2e/next-stopp.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-11",
+      "stage": 1,
+      "title": "Halt am Stufenende",
+      "acceptance": "Sind alle Funktionen der aktuellen Stufe bestanden, beginnt /vybz-next keine neue Stufe, sondern bittet um GO. Erst /vybz-next --go erhöht current_stage, und nur wenn wirklich alle Funktionen der Stufe bestanden sind.",
+      "test": "node --test tests/e2e/next-stufenende.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-12",
+      "stage": 1,
+      "title": "/vybz-report",
+      "acceptance": "Der Bericht nennt Stufe, bestandene und offene Funktionen (Zahlen wie in FEATURES.json), Versuche, letzte Commits, offene Annahmen und den nächsten Schritt. Die Fußzeile 'erstellt mit vybz-langlauf · dailyvybz.com' erscheint standardmäßig und fehlt bei settings.report_footer false oder --no-footer.",
+      "test": "node --test tests/e2e/report.test.mjs",
+      "passes": true,
+      "attempts": 2,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-13",
+      "stage": 1,
+      "title": "Beispielprojekt Vorher/Nachher",
+      "acceptance": "examples/wordcount-cli/before enthält nur die Idee; examples/wordcount-cli/after ist mit dem Plugin erzeugt, hat alle vier Projektdateien, alle Funktionen bestanden und bestätigt, keine Abhängigkeiten, und seine Tests laufen grün.",
+      "test": "node --test tests/struktur/beispiel.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-14",
+      "stage": 1,
+      "title": "Hygiene und Plattform",
+      "acceptance": "Geprüft werden alle Dateien aus 'git ls-files --cached --others --exclude-standard', auch die Projektdateien im Wurzelordner: keine Schlüssel oder Tokens, keine privaten Namen, Pfade, Links oder Planverweise (Sperrliste nur als SHA-256-Werte nach D30, dazu allgemeine Muster für Benutzerpfade, E-Mail-Adressen, Schlüsselformate und private claude.ai-Links), LICENSE ist MIT mit Rechteinhaber DailyVYBZ, keine Tracking-Links; Skills und Vorlagen enthalten keine plattformabhängigen Shell-Befehle, keine !-Shell-Einbettungen und keine Pfade mit Laufwerksbuchstaben; alle Datei- und Ordnernamen sind unter Windows und macOS gültig.",
+      "test": "node --test tests/struktur/hygiene.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S1-15",
+      "stage": 1,
+      "title": "Abnahme: fremdes Projekt mit drei Befehlen",
+      "acceptance": "Marketplace hinzufügen und Plugin installieren in einem leeren Konfigurationsordner, dann in einem leeren Projektordner mit genau dieser installierten Kopie und dem Abo-Login (D31) /vybz-langlauf:vybz-start <Projektidee> --yes; danach läuft claude -p \"/vybz-langlauf:vybz-next\" mit --max-turns, --max-budget-usd und dem festen Rechte-Modus aus D31 selbstständig: mindestens eine Funktion bestanden und vom Prüfer bestätigt, ein lokaler Commit, kein Push (ein lokales Bare-Repo als origin bleibt unverändert), Halt an der Grenze. Die Plugin-Einstellungen des Nutzers bleiben unverändert.",
+      "test": "node --test tests/e2e/abnahme.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
+    },
+    {
+      "id": "S2-01",
+      "stage": 2,
+      "title": "README mit Schnellstart",
+      "acceptance": "README.md (Englisch, mindestens 40 Wörter) und README.de.md: Schnellstart in genau drei Befehlen nach D12, Vorher/Nachher-Vergleich, Beispiel ohne Fenster mit --max-turns und --max-budget-usd in voller Befehlsform, Hinweis auf DailyVYBZ, Lizenz; keine Tracking-Pixel. Kopfbereich nach Wahl aus drei gerenderten Entwürfen.",
+      "test": "node --test tests/struktur/readme.test.mjs",
+      "passes": false,
+      "attempts": 0,
+      "verified_by": null
+    },
+    {
+      "id": "S2-02",
+      "stage": 2,
+      "title": "Demo-GIF",
+      "acceptance": "Ein echtes Terminal-GIF zeigt die drei Befehle und einen /vybz-next-Lauf, höchstens 5 MB, im README eingebunden; gewählt aus drei gerenderten Entwürfen.",
+      "test": "node --test tests/struktur/demo.test.mjs",
+      "passes": false,
+      "attempts": 0,
+      "verified_by": null
+    },
+    {
+      "id": "S2-03",
+      "stage": 2,
+      "title": "Beitragsregeln",
+      "acceptance": "CONTRIBUTING.md, Issue-Vorlagen für Fehler und Wünsche und CHANGELOG.md liegen vor und sind im README verlinkt.",
+      "test": "node --test tests/struktur/beitrag.test.mjs",
+      "passes": false,
+      "attempts": 0,
+      "verified_by": null
+    },
+    {
+      "id": "S3-01",
+      "stage": 3,
+      "title": "Öffentliches Release 1.0.0",
+      "acceptance": "Nur nach ausdrücklicher Freigabe des Inhabers: Die Git-Historie beginnt mit dem frischen Anfangs-Commit vom 04.12.2026 (D33), alle Commits tragen die neutrale noreply-Adresse, Hygiene-Test grün, alte Commits bei GitHub nicht mehr abrufbar; dann Repo öffentlich, Version 1.0.0 im Manifest, Git-Tag v1.0.0, Release-Notiz.",
+      "test": "node --test tests/release/release.test.mjs",
+      "passes": false,
+      "attempts": 0,
+      "verified_by": null
+    },
+    {
+      "id": "S3-02",
+      "stage": 3,
+      "title": "Eintrag in kuratierte Listen",
+      "acceptance": "Nach D29: awesome-claude-code über das Web-Formular, abgeschickt vom Inhaber selbst, frühestens 14 Tage nach dem ersten Commit auf main und nur bei öffentlichem Repo; Anthropic-Plugin-Verzeichnis nach 'claude plugin validate . --strict --profile directory'. Vorbereitete Texte und Links zu den Einreichungen stehen in release/einreichungen.md.",
+      "test": "node --test tests/release/listen.test.mjs",
+      "passes": false,
+      "attempts": 0,
+      "verified_by": null
+    },
+    {
+      "id": "S3-03",
+      "stage": 3,
+      "title": "Ankündigung und Rückmeldeweg",
+      "acceptance": "Ankündigung über alle Kanäle nach dem Ankündigungsplan des Inhabers, jeder Kanal mit Link in release/ankuendigung.md; Issue-Vorlagen verweisen auf den Rückmeldekanal des Inhabers.",
+      "test": "node --test tests/release/ankuendigung.test.mjs",
+      "passes": false,
+      "attempts": 0,
+      "verified_by": null
+    },
+    {
+      "id": "S3-04",
+      "stage": 3,
+      "title": "Gesamtabnahme gegen das öffentliche Repo",
+      "acceptance": "Die Drei-Befehle-Probe aus S1-15 gelingt mit 'claude plugin marketplace add DailyVYBZ/vybz-langlauf' gegen das öffentliche Repo.",
+      "test": "VYBZ_REMOTE=1 node --test tests/e2e/abnahme.test.mjs",
+      "passes": false,
+      "attempts": 0,
+      "verified_by": null
+    }
+  ]
+}

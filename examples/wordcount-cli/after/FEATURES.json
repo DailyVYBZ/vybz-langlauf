@@ -1,0 +1,64 @@
+{
+  "project": "vybz-e2e-Yeoq2R",
+  "language": "en",
+  "current_stage": 1,
+  "test_command": "node --test",
+  "settings": {
+    "features_per_run": 1,
+    "max_attempts": 3,
+    "reviewer_model": "sonnet",
+    "report_footer": true
+  },
+  "features": [
+    {
+      "id": "F-01",
+      "stage": 1,
+      "title": "Count a single file",
+      "acceptance": "`node bin/wordcount.js <file>` prints exactly one line `<lines> <words> <characters> <file>` and exits with 0. Lines are newline characters, words are whitespace-separated runs, characters are Unicode code points: a file containing `héllo  world\\nbye\\n` gives `2 3 17 <file>`, an empty file gives `0 0 0 <file>`.",
+      "test": "node --test test/f-01.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "vybz-langlauf:verifier 2026-12-04"
+    },
+    {
+      "id": "F-02",
+      "stage": 1,
+      "title": "Several files with a total line",
+      "acceptance": "With two or more files the tool prints one line per file in the given order, followed by a line `<lines> <words> <characters> total` holding the sums, and exits with 0. With one file there is no total line.",
+      "test": "node --test test/f-02.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "vybz-langlauf:verifier 2026-12-04"
+    },
+    {
+      "id": "F-03",
+      "stage": 1,
+      "title": "Read standard input",
+      "acceptance": "Without a file argument the tool reads standard input to its end, prints one line `<lines> <words> <characters>` without a name and exits with 0: input `a b\\n` gives `1 2 4`, empty input gives `0 0 0`.",
+      "test": "node --test test/f-03.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "vybz-langlauf:verifier 2026-12-04"
+    },
+    {
+      "id": "F-04",
+      "stage": 1,
+      "title": "Options -l, -w and -c",
+      "acceptance": "`-l`, `-w` and `-c` show only the chosen counts, always in the order lines, words, characters, for file lines, the total line and standard input. Options can be given separately or combined (`-wl`). Without options all three are shown. An unknown option such as `-x` prints an error naming it to standard error, prints no counts and exits with 1.",
+      "test": "node --test test/f-04.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "vybz-langlauf:verifier 2026-12-04"
+    },
+    {
+      "id": "F-05",
+      "stage": 1,
+      "title": "Clear error for a missing file",
+      "acceptance": "For a file that does not exist the tool writes `wordcount: <file>: no such file` to standard error, without a stack trace, and exits with 1. Other given files are still counted and printed; when more than one file was given, the total line sums the files that could be read.",
+      "test": "node --test test/f-05.test.mjs",
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "vybz-langlauf:verifier 2026-12-04"
+    }
+  ]
+}

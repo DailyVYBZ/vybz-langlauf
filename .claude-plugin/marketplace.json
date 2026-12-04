@@ -1,0 +1,14 @@
+{
+  "name": "dailyvybz",
+  "description": "Claude Code plugins by DailyVYBZ.",
+  "owner": {
+    "name": "DailyVYBZ"
+  },
+  "plugins": [
+    {
+      "name": "vybz-langlauf",
+      "source": "./plugin",
+      "description": "long-run starter for Claude Code: spec, tested feature list, independent verifier and cost limits in three commands."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "project": "{{project}}",
+  "language": "en",
+  "current_stage": 1,
+  "test_command": "{{test_command}}",
+  "settings": {
+    "features_per_run": 1,
+    "max_attempts": 3,
+    "reviewer_model": "sonnet",
+    "report_footer": true
+  },
+  "features": []
+}
