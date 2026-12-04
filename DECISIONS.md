@@ -150,7 +150,7 @@ Grund: sichtbare und öffentliche Schritte nur mit eigenem GO und nach Entwürfe
 ### D29 Einreichung bei Listen und Verzeichnissen
 
 - **awesome-claude-code:** nur über das Web-Formular „Recommend a Resource“, abgeschickt vom Inhaber selbst (kein Pull Request, keine Einreichung durch einen Agenten). Voraussetzung: Repo öffentlich und mindestens 14 Tage seit dem ersten Commit auf `main` mit weiteren Commits, oder 100 Sterne. Die frische Git-Historie (D33) hat diese Frist am 04.12.2026 neu in Gang gesetzt. Kategorie „Agent Orchestration > SDLC“, Beschreibung 10 bis 500 Zeichen, sachlich, ohne Emojis. Claude bereitet den Text vor.
-- **Anthropic-Plugin-Verzeichnis** (claude.ai/directory/manage): braucht einen bezahlten Plan, ein README mit mindestens 40 Wörtern und eine LICENSE; Einreichen geht schon bei privatem Repo, veröffentlicht wird erst, wenn es öffentlich ist. Vorher `claude plugin validate . --strict --profile directory`.
+- **Anthropic-Plugin-Verzeichnis** (claude.ai/directory/manage): braucht einen bezahlten Plan, ein README mit mindestens 40 Wörtern und eine LICENSE; Einreichen geht schon bei privatem Repo, veröffentlicht wird erst, wenn es öffentlich ist. Vorher `claude plugin validate plugin --strict --profile directory` (korrigiert mit D34).
 - Weitere Listen (z. B. awesome-claude-plugins) erst nach Prüfung ihrer Regeln.
 
 Grund: Regeln der Listen einhalten, damit die Einreichung nicht automatisch geschlossen wird; das öffentliche Abschicken bleibt Handlung des Inhabers.
@@ -185,3 +185,16 @@ Grund: Fremde Repos bekommen keine Werbung, und `/vybz-next` erkennt das Urteil 
 Entscheidung des Inhabers am 04.12.2026 („alles nach Empfehlung“): Die Git-Historie beginnt neu mit einem einzigen Anfangs-Commit auf dem abgenommenen Stand von Stufe 1, statt erst in S3-01. Alle Commits tragen ab jetzt die neutrale GitHub-noreply-Adresse des Kontos DailyVYBZ (im Repo als lokale Git-Einstellung gesetzt). Die alten Commits liegen nur noch als lokale Sicherung beim Inhaber.
 Vor dem Öffentlichschalten (S3-01) bleibt zu klären, dass GitHub die alten Commits nicht mehr über ihre Kennung ausliefert: GitHub-Support um Entfernung bitten oder das Repo neu anlegen.
 Grund: Die 14-Tage-Frist von awesome-claude-code (D29) läuft schon, während das Repo noch privat ist, und die alte private Autor-Adresse und frühe private Pfade sind aus der Historie verschwunden.
+
+## Ergänzungen aus Stufe 2 (04.12.2026)
+
+### D34 Auftritt: Designwahl, zwei GIFs, Icon
+
+- **Wahl des Inhabers** aus der zweiten Entwurfsrunde (je drei gerenderte Entwürfe, eigene Arbeit, fremde Vorlagen nur als Stilreferenz): Banner C „Flutlichtloipe“ in Hell und Dunkel (`assets/banner-light.svg`, `assets/banner-dark.svg`), Icon A „Bahn“, Animation C „Taktschläge“. Die übrigen Varianten bleiben bei den Entwürfen; ins README passt nur eine Fassung.
+- **Zwei GIFs** (Entscheidung des Inhabers „beides zeigen“): oben unter dem Schnellstart `assets/demo.gif`, die gerenderte Animation, im Alt-Text als Animation bezeichnet. Weiter unten `assets/demo-terminal.gif`, eine echte Terminal-Aufnahme mit VHS. Das Aufnahmeskript `assets/demo-terminal.tape` und sein Hintergrund `assets/demo-terminal-bg.png` liegen daneben. Die echte Aufnahme erfüllt S2-02.
+- **Aufnahme:** Für die Aufnahme wurde das Plugin mit den Befehlen aus dem Schnellstart kurz in die normale Claude-Code-Konfiguration des Rechners installiert und danach wieder entfernt (Entscheidung des Inhabers). Weil dabei die persönliche CLAUDE.md des Rechners mitlädt (Vorbehalt aus D31), gehen die Antworttexte der beiden `claude -p`-Läufe in `start.log` und `next.log`. Gezeigt werden ihre Ergebnisse: Dateien, `git log`, bestandene Funktion und Testlauf. Wartezeiten sind herausgeschnitten.
+- **Icon:** `plugin/.claude-plugin/icon.png`, quadratisch 1024 px. Es ist die einzige Datei im Plugin, die weder Markdown noch JSON ist; der Hygiene-Test erlaubt genau diese. Im Verzeichnis gilt das Icon nach dem ersten Speichern endgültig.
+- **Verzeichnis-Prüfung:** `claude plugin validate plugin --strict --profile directory`. Mit `.` meldet Claude Code 2.1.332, dass das Profil einen Plugin-Ordner braucht; D29 und S3-02 sind entsprechend korrigiert.
+- **Version** 0.2.0 nach D26.
+
+Grund: Die Wahl liegt beim Inhaber, und die Abnahme verlangt eine echte Aufnahme. Die Animation zeigt den Ablauf auf einen Blick, die Aufnahme belegt ihn.

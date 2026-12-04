@@ -46,7 +46,8 @@ test('plugin skills, agents and templates: only Markdown and JSON, no bin/', () 
   const findings = [];
   for (const f of pluginCore) {
     if (f.startsWith('plugin/bin/')) findings.push(`${f}: bin folder`);
-    else if (!/\.(md|json)$/i.test(f)) findings.push(`${f}: not Markdown or JSON`);
+    // The directory icon is the one allowed non-text file (D34); it carries no code.
+    else if (!/\.(md|json)$/i.test(f) && f !== 'plugin/.claude-plugin/icon.png') findings.push(`${f}: not Markdown or JSON`);
   }
   report(findings);
 });

@@ -1,7 +1,7 @@
 {
   "project": "vybz-langlauf",
   "language": "de",
-  "current_stage": 1,
+  "current_stage": 2,
   "test_command": "node --test \"tests/struktur/*.test.mjs\"",
   "e2e_command": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
   "settings": {
@@ -167,9 +167,9 @@
       "title": "README mit Schnellstart",
       "acceptance": "README.md (Englisch, mindestens 40 Wörter) und README.de.md: Schnellstart in genau drei Befehlen nach D12, Vorher/Nachher-Vergleich, Beispiel ohne Fenster mit --max-turns und --max-budget-usd in voller Befehlsform, Hinweis auf DailyVYBZ, Lizenz; keine Tracking-Pixel. Kopfbereich nach Wahl aus drei gerenderten Entwürfen.",
       "test": "node --test tests/struktur/readme.test.mjs",
-      "passes": false,
-      "attempts": 0,
-      "verified_by": null
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
     },
     {
       "id": "S2-02",
@@ -177,9 +177,9 @@
       "title": "Demo-GIF",
       "acceptance": "Ein echtes Terminal-GIF zeigt die drei Befehle und einen /vybz-next-Lauf, höchstens 5 MB, im README eingebunden; gewählt aus drei gerenderten Entwürfen.",
       "test": "node --test tests/struktur/demo.test.mjs",
-      "passes": false,
-      "attempts": 0,
-      "verified_by": null
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04 (Entwürfe für die Animation, echte Aufnahme dazu nach D34)"
     },
     {
       "id": "S2-03",
@@ -187,9 +187,9 @@
       "title": "Beitragsregeln",
       "acceptance": "CONTRIBUTING.md, Issue-Vorlagen für Fehler und Wünsche und CHANGELOG.md liegen vor und sind im README verlinkt.",
       "test": "node --test tests/struktur/beitrag.test.mjs",
-      "passes": false,
-      "attempts": 0,
-      "verified_by": null
+      "passes": true,
+      "attempts": 1,
+      "verified_by": "unabhängiger Prüf-Agent 2026-12-04"
     },
     {
       "id": "S3-01",
@@ -205,7 +205,7 @@
       "id": "S3-02",
       "stage": 3,
       "title": "Eintrag in kuratierte Listen",
-      "acceptance": "Nach D29: awesome-claude-code über das Web-Formular, abgeschickt vom Inhaber selbst, frühestens 14 Tage nach dem ersten Commit auf main und nur bei öffentlichem Repo; Anthropic-Plugin-Verzeichnis nach 'claude plugin validate . --strict --profile directory'. Vorbereitete Texte und Links zu den Einreichungen stehen in release/einreichungen.md.",
+      "acceptance": "Nach D29: awesome-claude-code über das Web-Formular, abgeschickt vom Inhaber selbst, frühestens 14 Tage nach dem ersten Commit auf main und nur bei öffentlichem Repo; Anthropic-Plugin-Verzeichnis nach 'claude plugin validate plugin --strict --profile directory'. Vorbereitete Texte und Links zu den Einreichungen stehen in release/einreichungen.md.",
       "test": "node --test tests/release/listen.test.mjs",
       "passes": false,
       "attempts": 0,

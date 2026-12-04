@@ -1,0 +1,98 @@
+name: Bug report
+description: Something in vybz-langlauf does not work as the README describes.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. English or German are both fine.
+        Before you paste logs or files, remove API keys, tokens, private paths and anything else you do not want to publish.
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      description: "`claude plugin list` shows it."
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: claude-version
+    attributes:
+      label: Claude Code version
+      description: "`claude --version` shows it."
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - Installation (marketplace add or plugin install)
+        - /vybz-langlauf:vybz-start
+        - /vybz-langlauf:vybz-next
+        - /vybz-langlauf:vybz-report
+        - Verifier
+        - Templates or test scaffold
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How did you run it?
+      options:
+        - Interactive session
+        - Headless (claude -p)
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command with all flags. For headless runs, include the whole claude -p line.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include error messages and the last lines of the output.
+    validations:
+      required: true
+  - type: textarea
+    id: project-files
+    attributes:
+      label: Relevant parts of FEATURES.json and PROGRESS.md
+      description: Only if the problem is about a project. The feature in question and the latest log lines are usually enough.
+      render: markdown
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed API keys, tokens and private paths from everything I pasted above.
+          required: true
+        - label: I checked the open issues for the same problem.
+          required: false

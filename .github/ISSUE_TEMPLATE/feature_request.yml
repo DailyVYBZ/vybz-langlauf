@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an idea or a change for vybz-langlauf.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. English or German are both fine.
+        vybz-langlauf is deliberately small. CONTRIBUTING.md lists what is outside its scope for now.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and where does vybz-langlauf get in the way or fall short?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work? A command, a flag, a setting in FEATURES.json or a change to a template?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - /vybz-langlauf:vybz-start
+        - /vybz-langlauf:vybz-next
+        - /vybz-langlauf:vybz-report
+        - Verifier
+        - Cost brake and limits
+        - Templates or test scaffold
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I checked the open issues for the same idea.
+          required: false
+        - label: I would like to work on this myself.
+          required: false
