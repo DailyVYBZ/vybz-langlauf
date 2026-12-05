@@ -8,7 +8,7 @@
 
 **long-run starter for Claude Code** · [Deutsche Fassung](README.de.md)
 
-vybz-langlauf turns a project idea into a spec and a feature list in which every feature has its own test. Claude Code then builds one feature per run, and a separate read-only verifier has to confirm it before it counts and gets a local commit. Fixed limits per run, a stop after three failed attempts and a halt at the end of each stage keep long runs traceable and their cost bounded.
+vybz-langlauf turns a project idea into a spec and a feature list in which every feature has its own test. Claude Code then builds one feature per run, and a separate verifier that cannot edit files has to confirm it before it counts and gets a local commit. Fixed limits per run, a stop after three failed attempts and a halt at the end of each stage keep long runs traceable and their cost bounded.
 
 ## Quick start
 
@@ -158,7 +158,7 @@ Several good projects help coding agents plan and work for longer. vybz-langlauf
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | Open-source toolkit for spec-driven development with templates, extensions, presets and workflows for many coding agents. Set up through the `specify` CLI (Python 3.11+ and uv). | you want a complete, adaptable spec-driven process across agents or teams. |
 | [claude-task-master](https://github.com/eyaltoledano/claude-task-master) | Task management for AI-driven development. Turns a PRD into tasks and subtasks, analyses complexity and runs as an MCP server or CLI from npm, with many model providers. | you want a detailed task list from a PRD inside your editor. |
 | [superpowers](https://github.com/obra/superpowers) | A skills library and development method: brainstorming, plans, git worktrees, test-driven development, subagent-driven development and code review, for Claude Code and many other agents. | you want a full method with many skills that start on their own. |
-| vybz-langlauf | Three commands. No scripts, hooks or MCP server: three skills, one agent file and templates in English and German. Every feature needs a test and a PASS from a read-only verifier, with fixed limits per run and local commits only. | you want Claude Code to work through a feature list over many sessions, with checks and limits from the first run. |
+| vybz-langlauf | Three commands. No scripts, hooks or MCP server: three skills, one agent file and templates in English and German. Every feature needs a test and a PASS from a verifier that cannot edit files, with fixed limits per run and local commits only. | you want Claude Code to work through a feature list over many sessions, with checks and limits from the first run. |
 
 If one of these already works for you, you may not need vybz-langlauf. We have not tested it in combination with them.
 

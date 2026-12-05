@@ -8,7 +8,7 @@
 
 **long-run starter for Claude Code** · [English version](README.md)
 
-vybz-langlauf macht aus einer Projektidee eine SPEC und eine Funktionsliste, in der jede Funktion ihren eigenen Test hat. Claude Code baut danach eine Funktion pro Lauf, und ein eigener Prüfer, der nur lesen darf, muss sie bestätigen, bevor sie zählt und lokal committet wird. Feste Grenzen pro Lauf, ein Stopp nach drei gescheiterten Versuchen und ein Halt am Ende jeder Stufe halten lange Läufe nachvollziehbar und die Kosten begrenzt.
+vybz-langlauf macht aus einer Projektidee eine SPEC und eine Funktionsliste, in der jede Funktion ihren eigenen Test hat. Claude Code baut danach eine Funktion pro Lauf, und ein eigener Prüfer, der keine Dateien bearbeiten darf, muss sie bestätigen, bevor sie zählt und lokal committet wird. Feste Grenzen pro Lauf, ein Stopp nach drei gescheiterten Versuchen und ein Halt am Ende jeder Stufe halten lange Läufe nachvollziehbar und die Kosten begrenzt.
 
 ## Schnellstart
 
@@ -158,7 +158,7 @@ Mehrere gute Projekte helfen Coding-Agenten beim Planen und bei längerer Arbeit
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | Open-Source-Werkzeugkasten für spezifikationsgetriebene Entwicklung mit Vorlagen, Erweiterungen, Presets und Workflows für viele Coding-Agenten. Eingerichtet über die `specify`-CLI (Python 3.11+ und uv). | du einen vollständigen, anpassbaren Prozess über mehrere Agenten oder Teams willst. |
 | [claude-task-master](https://github.com/eyaltoledano/claude-task-master) | Aufgabenverwaltung für KI-gestützte Entwicklung. Macht aus einem PRD Aufgaben und Teilaufgaben, schätzt die Komplexität und läuft als MCP-Server oder CLI aus npm, mit vielen Modellanbietern. | du aus einem PRD eine detaillierte Aufgabenliste im Editor willst. |
 | [superpowers](https://github.com/obra/superpowers) | Eine Skill-Bibliothek und Arbeitsmethode: Brainstorming, Pläne, Git-Worktrees, testgetriebene Entwicklung, Arbeit mit Subagenten und Code-Review, für Claude Code und viele andere Agenten. | du eine umfassende Methode mit vielen Skills willst, die von selbst anspringen. |
-| vybz-langlauf | Drei Befehle. Keine Skripte, Hooks oder MCP-Server: drei Skills, eine Agent-Datei und Vorlagen auf Deutsch und Englisch. Jede Funktion braucht einen Test und ein PASS vom Prüfer, der nur liest, dazu feste Grenzen pro Lauf und nur lokale Commits. | Claude Code über viele Sitzungen eine Funktionsliste abarbeiten soll, mit Prüfung und Grenzen ab dem ersten Lauf. |
+| vybz-langlauf | Drei Befehle. Keine Skripte, Hooks oder MCP-Server: drei Skills, eine Agent-Datei und Vorlagen auf Deutsch und Englisch. Jede Funktion braucht einen Test und ein PASS vom Prüfer, der keine Dateien bearbeiten darf, dazu feste Grenzen pro Lauf und nur lokale Commits. | Claude Code über viele Sitzungen eine Funktionsliste abarbeiten soll, mit Prüfung und Grenzen ab dem ersten Lauf. |
 
 Funktioniert eines dieser Projekte für dich schon gut, brauchst du vybz-langlauf vielleicht nicht. Die Kombination mit ihnen haben wir nicht getestet.
 

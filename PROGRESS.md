@@ -33,14 +33,14 @@
 - Geprüft: 100 Strukturtests grün; die drei `claude plugin validate`-Befehle mit Exit 0.
 - Befunde: GitHub liefert die alten Commits vor D33 noch aus, und die Aktivitätsliste zeigt sie. Deshalb wird das Repo vor dem Öffentlichschalten neu angelegt (D36). Das Icon liegt unter `plugin/.claude-plugin/icon.png` ohne Eintrag in plugin.json; `--profile directory` meldet dazu nichts. Ob das Portal es übernimmt, zeigt erst das erste Speichern dort.
 - S3-01 bis S3-04 bleiben auf `"passes": false`, bis die öffentlichen Schritte erledigt sind.
-- Phase B, Schritt 1 (05.12.2026, je Teilschritt mit Ja des Inhabers): altes Repo in `DailyVYBZ/vybz-langlauf-alt` umbenannt (privat), neues privates `DailyVYBZ/vybz-langlauf` angelegt, `main` unverändert gepusht (247316f, ce228b7, bb21d35). Geprüft: alle 11 alten SHAs geben 422, die Aktivitätsliste zeigt nur den einen neuen Push, Wurzel 247316f mit Committer-Datum 2026-12-04T06:52:04Z. Der Remote-Test „old commits from before D33 are gone“ ist grün.
+- Phase B, Schritt 1 (05.12.2026, je Teilschritt mit Ja des Inhabers): altes Repo in `DailyVYBZ/vybz-langlauf-alt` umbenannt (privat), neues privates `DailyVYBZ/vybz-langlauf` angelegt, `main` unverändert gepusht (247316f, ce228b7, bb21d35). Geprüft: alle 11 alten SHAs geben 422, die Aktivitätsliste zeigt nur den einen neuen Push, Wurzel 247316f mit Committer-Datum 2026-12-04T06:52:04Z. Der Remote-Test „old commits from before D33 are gone“ ist grün. Danach mit eigenem Ja und `delete_repo`-Anmeldung des Inhabers `vybz-langlauf-alt` gelöscht (API 404). Die alte Historie liegt nur noch in der Bundle-Sicherung. Schritt 1 ist damit fertig.
+- README in beiden Sprachen: Der Prüfer heißt nicht mehr „read-only“ bzw. „der nur lesen darf“, sondern „cannot edit files“ bzw. „der keine Dateien bearbeiten darf“, weil er Bash nutzen darf (wie in der Release-Notiz).
 
 ## Nächste Schritte
 
-1. Altes Repo `vybz-langlauf-alt` löschen (eigenes Ja, `delete_repo`-Anmeldung durch den Inhaber). Die alte Historie bleibt in der Bundle-Sicherung.
-2. Release 1.0.0: Version und CHANGELOG-Daten, Tag `v1.0.0`, öffentlich, private Sicherheitsmeldungen an, GitHub-Release mit `release/notes-1.0.0.md`; danach `VYBZ_REMOTE=1 node --test tests/release/release.test.mjs`.
-3. S3-04: `VYBZ_REMOTE=1 node --test tests/e2e/abnahme.test.mjs` gegen das öffentliche Repo. Danach Verzeichnis, weitere Listen und Ankündigung je mit Ja; awesome-claude-code frühestens 18.12.2026 durch den Inhaber.
-4. Hinweise aus der Abnahme von Stufe 2 für später: Tests prüfen das GIF nur über das Aufnahmeskript, die Issue-Formulare ohne YAML-Parser und die Vorher/Nachher-Zahlen gar nicht; CHANGELOG-Einträge bekommen ihr Datum erst mit der Veröffentlichung.
+1. Release 1.0.0: Version und CHANGELOG-Daten, Tag `v1.0.0`, öffentlich, private Sicherheitsmeldungen an, GitHub-Release mit `release/notes-1.0.0.md`; danach `VYBZ_REMOTE=1 node --test tests/release/release.test.mjs`.
+2. S3-04: `VYBZ_REMOTE=1 node --test tests/e2e/abnahme.test.mjs` gegen das öffentliche Repo. Danach Verzeichnis, weitere Listen und Ankündigung je mit Ja; awesome-claude-code frühestens 18.12.2026 durch den Inhaber.
+3. Hinweise aus der Abnahme von Stufe 2 für später: Tests prüfen das GIF nur über das Aufnahmeskript, die Issue-Formulare ohne YAML-Parser und die Vorher/Nachher-Zahlen gar nicht; CHANGELOG-Einträge bekommen ihr Datum erst mit der Veröffentlichung.
 
 ## Offene Fragen
 
