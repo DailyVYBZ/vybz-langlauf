@@ -4,7 +4,7 @@
 
 | Ziel | Weg | Frühestens | Status | Datum | Link |
 |---|---|---|---|---|---|
-| Anthropic-Plugin-Verzeichnis | claude.ai/directory/manage | nach dem Neuanlegen des Repos | offen | | |
+| Anthropic-Plugin-Verzeichnis | claude.ai/directory/manage | 2026-12-05 | offen | | |
 | awesome-claude-code | Formular „Recommend a Resource“, vom Inhaber abgeschickt | 2026-12-18 | offen | | |
 | claudemarketplaces.com | Formular | Tag der Veröffentlichung | offen | | |
 | ccplugins/awesome-claude-code-plugins | Pull Request | einen Tag nach der vorigen Liste | offen | | |
