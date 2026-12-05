@@ -106,7 +106,7 @@ test('vybz-start: names every template of the contract', () => {
   for (const lang of LANGS) {
     for (const file of TEMPLATE_FILES) assert.ok(refs.includes(`templates/${lang}/${file}`), `vybz-start does not name templates/${lang}/${file}`);
   }
-  for (const stack of STACKS) assert.ok(refs.includes(`templates/tests/${stack}`), `vybz-start does not name templates/tests/${stack}`);
+  for (const stack of STACKS) assert.ok(refs.includes(`templates/tests/${stack}.md`), `vybz-start does not name templates/tests/${stack}.md`);
 });
 
 test('vybz-start: files, commit, language and stack follow the contract', () => {

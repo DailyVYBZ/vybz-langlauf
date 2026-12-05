@@ -4,7 +4,6 @@ description: Independent verifier of vybz-langlauf. Checks one feature against i
 model: sonnet
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit, NotebookEdit
-background: false
 maxTurns: 25
 ---
 

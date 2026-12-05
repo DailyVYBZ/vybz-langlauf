@@ -8,9 +8,6 @@ const files = repoFiles();
 const texts = new Map(files.filter(isText).map((f) => [f, readText(f)]));
 
 const plugin = files.filter((f) => f.startsWith('plugin/'));
-// Example test files that vybz-start copies into user projects; the plugin never runs them.
-const testTemplates = (f) => f.startsWith('plugin/templates/tests/');
-const pluginCore = plugin.filter((f) => !testTemplates(f));
 
 const DRIVE_PATH = /(^|[^A-Za-z0-9])[A-Za-z]:[\\/]/m;
 const SHELL_EMBED = /!`/;
@@ -42,9 +39,10 @@ test('plugin files: no shell embedding and no drive-letter paths', () => {
   report(findings);
 });
 
-test('plugin skills, agents and templates: only Markdown and JSON, no bin/', () => {
+// The plugin directory accepts only Markdown, text, JSON, YAML and images from organizations that are not Verified (D38).
+test('plugin files: only Markdown and JSON, no bin/', () => {
   const findings = [];
-  for (const f of pluginCore) {
+  for (const f of plugin) {
     if (f.startsWith('plugin/bin/')) findings.push(`${f}: bin folder`);
     // The directory icon is the one allowed non-text file (D34); it carries no code.
     else if (!/\.(md|json)$/i.test(f) && f !== 'plugin/.claude-plugin/icon.png') findings.push(`${f}: not Markdown or JSON`);
@@ -83,7 +81,7 @@ function jsonCommands(value, key = '') {
 
 test('plugin skills, agents and templates: no platform-specific shell commands', () => {
   const findings = [];
-  for (const f of pluginCore) {
+  for (const f of plugin) {
     const text = texts.get(f);
     if (text === undefined) continue;
     let hit = false;

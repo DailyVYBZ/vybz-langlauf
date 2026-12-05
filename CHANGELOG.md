@@ -6,8 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-05
+
+The plugin directory accepts only Markdown, text, JSON, YAML and images in a plugin from an organization that is not Verified. This release removes the code files and a frontmatter key it rejects. The behavior stays the same.
+
 ### Changed
 
+- Test scaffolds are now Markdown files, one per stack (`templates/tests/<stack>.md`). Each `##` heading names a file path and the code block below it holds the file content. `/vybz-langlauf:vybz-start` writes the files from it as before.
+- Verifier frontmatter without `background`: the directory does not accept the key, and `false` was already the default.
 - README banner: the elevation profile design replaces the floodlit trail.
 
 ## [1.0.0] - 2026-12-05
@@ -52,5 +58,6 @@ First version: the core in stage 1.
 - Example `examples/wordcount-cli` with `before/` and `after/`.
 - Structure tests and end-to-end tests with `node:test`, without dependencies.
 
-[Unreleased]: https://github.com/DailyVYBZ/vybz-langlauf/compare/v1.0.0...main
+[Unreleased]: https://github.com/DailyVYBZ/vybz-langlauf/compare/v1.0.1...main
+[1.0.1]: https://github.com/DailyVYBZ/vybz-langlauf/releases/tag/v1.0.1
 [1.0.0]: https://github.com/DailyVYBZ/vybz-langlauf/releases/tag/v1.0.0

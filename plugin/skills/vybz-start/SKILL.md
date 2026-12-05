@@ -138,7 +138,7 @@ The templates:
 
 When DECISIONS.md already exists, it stays untouched as well: list the assumptions in the final reply and, if you create PROGRESS.md, under its open questions.
 
-Then the test scaffold for the stack from step 4: `${CLAUDE_PLUGIN_ROOT}/templates/tests/<stack>/` with `<stack>` being `node-test`, `vitest`, `pytest` or `playwright`. Add it only when the project has no tests yet (Playwright: when asked for). Find its files with Glob, including subfolders, Read each one and Write it to the same relative path below the project root, only where no file exists. Do not change package files for it. When the runner is not installed, add a line to the open questions instead of installing it.
+Then the test scaffold for the stack from step 4: `${CLAUDE_PLUGIN_ROOT}/templates/tests/<stack>.md` with `<stack>` being `node-test`, `vitest`, `pytest` or `playwright`. Add it only when the project has no tests yet (Playwright: when asked for). Read the file. Each `## ` heading in it is a file path relative to the project root, and the fenced code block under that heading is the file's exact content without the fence lines. Write each such file to its path below the project root, only where no file exists. Do not change package files for it. When the runner is not installed, add a line to the open questions instead of installing it.
 
 ## Step 7 – Append the CLAUDE.md section
 

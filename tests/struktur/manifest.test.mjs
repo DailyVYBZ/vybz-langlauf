@@ -11,7 +11,7 @@ const REPO_URL = 'https://github.com/DailyVYBZ/vybz-langlauf';
 test('plugin.json has the agreed fields', () => {
   const m = readJson('plugin/.claude-plugin/plugin.json');
   assert.equal(m.name, 'vybz-langlauf');
-  assert.equal(m.version, '1.0.0');
+  assert.equal(m.version, '1.0.1');
   assert.match(m.description, /long-run starter for Claude Code/);
   assert.deepEqual(m.author, { name: 'DailyVYBZ', url: 'https://dailyvybz.com' });
   assert.equal(m.homepage, REPO_URL);

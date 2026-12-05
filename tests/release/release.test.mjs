@@ -62,13 +62,18 @@ test('release notes exist and use the full command names', () => {
   assert.ok(text.includes(`claude plugin marketplace add ${REPO}`), 'install command');
 });
 
-test('release day: manifest version 1.0.0', () => {
-  assert.equal(readJson('plugin/.claude-plugin/plugin.json').version, VERSION);
-});
+/** True when semantic version a is at least b. */
+const atLeast = (a, b) => {
+  const [x, y] = [a, b].map((v) => v.split('.').map(Number));
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+  return true;
+};
 
-test('release day: CHANGELOG dates set, 1.0.0 on top', () => {
+test('release day: CHANGELOG dates set, newest entry at least 1.0.0 and equal to the manifest version', () => {
   const versions = changelogVersions(readText('CHANGELOG.md'));
-  assert.equal(versions[0]?.version, VERSION, 'newest entry is 1.0.0');
+  assert.ok(versions[0] && atLeast(versions[0].version, VERSION), `newest entry is at least ${VERSION}`);
+  assert.equal(readJson('plugin/.claude-plugin/plugin.json').version, versions[0].version, 'plugin.json carries the newest CHANGELOG version');
+  assert.ok(versions.some((v) => v.version === VERSION), `CHANGELOG keeps ${VERSION}`);
   const undated = versions.filter((v) => !/^\d{4}-\d{2}-\d{2}$/.test(v.date)).map((v) => v.version);
   assert.deepEqual(undated, [], 'versions without a date');
 });
@@ -77,6 +82,11 @@ test('release day: tag v1.0.0 carries version 1.0.0', () => {
   assert.ok(git('tag', '--list', TAG) === TAG, `tag ${TAG} is missing`);
   const manifest = JSON.parse(git('show', `${TAG}:plugin/.claude-plugin/plugin.json`));
   assert.equal(manifest.version, VERSION, `plugin.json at ${TAG}`);
+});
+
+test('atLeast compares versions part by part', () => {
+  assert.ok(atLeast('1.0.1', '1.0.0') && atLeast('1.0.0', '1.0.0') && atLeast('1.10.0', '1.9.9'));
+  assert.ok(!atLeast('0.9.9', '1.0.0') && !atLeast('1.0.0', '1.0.1'));
 });
 
 test('changelogVersions reads headings', () => {

@@ -228,3 +228,11 @@ Grund: Öffentlich wird nur, was vorher geprüft ist, und keine Spur der alten H
 - `assets/banner-light.svg` und `assets/banner-dark.svg` zeigen jetzt Banner A. Der Tag `v1.0.0` behält Banner C; weil sich am Plugin nichts ändert, gibt es keine neue Version.
 
 Grund: Die Wahl liegt beim Inhaber.
+
+### D38 Version 1.0.1 für das Plugin-Verzeichnis
+
+- **Befund** vom 05.12.2026: Die Prüfung im Claude-Plugin-Portal lehnte 1.0.0 ab. Für Organisationen, die nicht „Verified“ sind, nimmt das Verzeichnis im Plugin-Ordner nur Markdown, Text, JSON, YAML und Bilder an, und im Frontmatter der Agenten nur bestimmte Schlüssel. Abgelehnt wurden die fünf Code-Dateien unter `templates/tests/` und der Schlüssel `background` des Prüfers. Die lokale Prüfung `claude plugin validate --strict --profile directory` meldet beides nicht.
+- **Wahl des Inhabers:** 1.0.1 vorbereiten. Jede Testvorlage ist jetzt eine Markdown-Datei je Stack: Jede `##`-Überschrift nennt einen Dateipfad, der Codeblock darunter ist der genaue Inhalt. `vybz-start` liest sie und schreibt die Dateien wie bisher. `background: false` entfällt, weil `false` ohnehin gilt. Das Verhalten bleibt gleich.
+- `tests/struktur/hygiene.test.mjs` lässt im Plugin-Ordner nur noch Markdown, JSON und das Icon zu; `tests/struktur/testgeruest.test.mjs` liest die Vorlagen so, wie `vybz-start` sie liest, prüft ihr Format und lässt die node:test-Vorlage ausgeschrieben laufen. Der Release-Test verlangt nicht mehr genau 1.0.0, sondern dass plugin.json die neueste datierte CHANGELOG-Version trägt und diese mindestens 1.0.0 ist; Tag und Release `v1.0.0` bleiben geprüft.
+
+Grund: Das Verzeichnis ist der wichtigste Weg zu Nutzern, und eine lokale Prüfung, die die Portalregeln nicht kennt, darf nicht der einzige Nachweis sein.

@@ -12,13 +12,12 @@ const names = (v) => String(v ?? '').split(',').map((s) => s.trim()).filter(Bool
 test('verifier frontmatter follows the contract exactly', () => {
   const { data } = frontmatter(VERIFIER);
   assert.ok(data, `${VERIFIER}: no frontmatter`);
-  assert.deepEqual(Object.keys(data).sort(), ['background', 'description', 'disallowedTools', 'maxTurns', 'model', 'name', 'tools'], `${VERIFIER}: unexpected frontmatter keys`);
+  assert.deepEqual(Object.keys(data).sort(), ['description','disallowedTools', 'maxTurns', 'model', 'name', 'tools'], `${VERIFIER}: unexpected frontmatter keys`);
   assert.equal(data.name, 'verifier');
   assert.ok(typeof data.description === 'string' && data.description.length >= 20, `${VERIFIER}: description too short`);
   assert.equal(data.model, 'sonnet');
   assert.deepEqual(names(data.tools), ['Bash', 'Glob', 'Grep', 'Read']);
   assert.deepEqual(names(data.disallowedTools), ['Edit', 'NotebookEdit', 'Write']);
-  assert.equal(data.background, false);
   assert.match(String(data.maxTurns), /^[1-9][0-9]*$/, `${VERIFIER}: maxTurns must be a positive integer`);
 });
 

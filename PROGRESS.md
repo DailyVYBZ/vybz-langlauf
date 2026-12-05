@@ -38,10 +38,12 @@
 - Phase B, Schritt 2 (05.12.2026, je Teilschritt mit Ja des Inhabers): Release-Commit 0c35d1f (plugin.json 1.0.0, CHANGELOG 1.0.0 vom 2026-12-05, 0.1.0 und 0.2.0 vom 2026-12-04), annotierter Tag `v1.0.0`, Repo öffentlich, private Sicherheitsmeldungen an, GitHub-Release https://github.com/DailyVYBZ/vybz-langlauf/releases/tag/v1.0.0 mit `release/notes-1.0.0.md`. `VYBZ_REMOTE=1 node --test tests/release/release.test.mjs`: 11 von 11 grün. Der GitHub-Release-Eintrag steht in `release/ankuendigung.md`.
 - Phase B, Schritt 3 (05.12.2026): `VYBZ_E2E=1 VYBZ_REMOTE=1 node --test tests/e2e/abnahme.test.mjs` gegen das öffentliche Repo grün (1 von 1, 93 s, Abo-Login). Vorher lag ein verwaister Plugin-Cache `cache/dailyvybz` aus der VHS-Aufnahme in der echten Konfiguration; er wurde verschoben, sonst überspringt sich der Test.
 - Banner A statt C (D37), nach Bestätigung des Inhabers auf `main` gepusht.
+- Phase B, Schritt 4 (05.12.2026): Die Prüfung im Claude-Plugin-Portal lehnte 1.0.0 ab (Code-Dateien unter `templates/tests/`, Schlüssel `background` des Prüfers; D38). Der Inhaber wählte „1.0.1 vorbereiten“. Lokal fertig, noch nicht committet: Testvorlagen als Markdown je Stack, `vybz-start` schreibt die Dateien daraus, `background` entfernt, Version 1.0.1, CHANGELOG `[1.0.1]`, Release-Notiz `release/notes-1.0.1.md`. Geprüft: 101 Strukturtests grün, Release-Test lokal grün (8, 3 Remote übersprungen), die drei `claude plugin validate`-Befehle mit Exit 0. Push, Tag und Release 1.0.1 brauchen das Ja des Inhabers.
 
 ## Nächste Schritte
 
-1. Anthropic-Plugin-Verzeichnis, weitere Listen und Ankündigung je mit Ja des Inhabers; awesome-claude-code frühestens 18.12.2026 ab 08:00 durch den Inhaber.
+1. 1.0.1 veröffentlichen (Push, Tag, Release, je mit Ja), dann im Portal neu prüfen und ins Anthropic-Plugin-Verzeichnis einreichen (GitHub-Verbindung und Absenden durch den Inhaber).
+2. Weitere Listen und Ankündigung je mit Ja des Inhabers; awesome-claude-code frühestens 18.12.2026 ab 08:00 durch den Inhaber.
 3. Hinweise aus der Abnahme von Stufe 2 für später: Tests prüfen das GIF nur über das Aufnahmeskript, die Issue-Formulare ohne YAML-Parser und die Vorher/Nachher-Zahlen gar nicht.
 
 ## Offene Fragen
