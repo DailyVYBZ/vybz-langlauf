@@ -6,7 +6,7 @@ Rückmeldungen laufen über einen einzigen öffentlichen Kanal: die GitHub-Issue
 
 | Kanal | Sprache | Status | Datum | Link |
 |---|---|---|---|---|
-| GitHub-Release v1.0.0 | Englisch | offen | | |
+| GitHub-Release v1.0.0 | Englisch | veröffentlicht | 2026-12-05 | https://github.com/DailyVYBZ/vybz-langlauf/releases/tag/v1.0.0 |
 | LinkedIn | Deutsch | offen | | |
 | LinkedIn | Englisch | offen | | |
 | X | Englisch | offen | | |
