@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+Stage 3: first public release. Becomes 1.0.0 on the release day.
+
+### Added
+
+- SECURITY.md: report vulnerabilities privately through GitHub.
+- Release notes and public logs of the list submissions and the announcement in `release/`.
+
+### Changed
+
+- README in English and German: the plugin works with a Claude subscription (Pro or Max) and needs no API key; `--max-budget-usd` also stops runs on a subscription login.
+- README in English and German: in a folder that is not a Git repository yet, the plugin runs `git init`.
+
 ## [0.2.0] - Unreleased
 
 Stage 2: presentation.

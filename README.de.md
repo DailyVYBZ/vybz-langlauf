@@ -27,7 +27,7 @@ Dann Claude Code im Projektordner öffnen und eingeben:
 
 Nach der Einrichtung baut `/vybz-langlauf:vybz-next` die nächste Funktion, und `/vybz-langlauf:vybz-report` zeigt den Stand. Claude Code nennt Plugin-Befehle mit dem Plugin als Präfix. Die volle Form funktioniert deshalb überall: im Terminal, in Skripten und in Läufen ohne Fenster.
 
-Das Plugin braucht nur Claude Code. Dein Projekt braucht das, worauf seine Tests laufen, etwa Node.js oder Python. Git ist empfohlen: Ohne Git arbeitet vybz-langlauf weiter, legt aber keine Commits an.
+Das Plugin braucht nur Claude Code. Es läuft mit einem Claude-Abo (Pro oder Max) und braucht keinen API-Schlüssel. Dein Projekt braucht das, worauf seine Tests laufen, etwa Node.js oder Python. Git ist empfohlen: In einem Ordner, der noch kein Git-Repo ist, führt vybz-langlauf `git init` aus; ist Git nicht installiert, arbeitet es weiter, legt aber keine Commits an.
 
 ![Animation: die drei Befehle zur Einrichtung und ein Lauf von /vybz-langlauf:vybz-next](assets/demo.gif)
 
@@ -107,7 +107,7 @@ claude -p "/vybz-langlauf:vybz-next" --max-turns 40 --max-budget-usd 3
 - `--max-turns 40` begrenzt die Zahl der Arbeitsschritte (agentic turns).
 - `--max-budget-usd 3` beendet den Lauf, sobald die Kostenschätzung von Claude Code 3 US-Dollar erreicht.
 
-Beide Grenzen gelten nur in diesem Modus. Die Schätzung kann von deiner Rechnung abweichen, und ein Lauf kann die Grenze knapp überschreiten. Plane also etwas Spielraum ein.
+Beide Grenzen gelten nur in diesem Modus. Die Budgetgrenze stoppt auch Läufe mit Abo-Login: Dort geht der Lauf vom Nutzungskontingent des Abos ab und kostet nur dann extra, wenn du die Zusatznutzung eingeschaltet hast. Mit API-Schlüssel kann die Schätzung von deiner Rechnung abweichen. In beiden Fällen kann ein Lauf die Grenze knapp überschreiten. Plane also etwas Spielraum ein.
 
 Ein Lauf ohne Fenster kann dich nicht um Erlaubnis fragen, und Aktionen, die eine Erlaubnis brauchen, werden abgelehnt. Erlauben deine Einstellungen nicht schon Dateiänderungen, Git und deinen Testbefehl, gib die Rechte in der Befehlszeile mit. Die Ende-zu-Ende-Tests des Plugins nutzen diese:
 
@@ -124,6 +124,8 @@ claude -p "/vybz-langlauf:vybz-start Ein kleines Node.js-Kommandozeilenprogramm,
 Sollen mehrere Funktionen pro Lauf entstehen, erhöhe `settings.features_per_run` in `FEATURES.json`.
 
 ## Kostenbremse
+
+vybz-langlauf nutzt die Anmeldung, mit der Claude Code schon läuft. Mit einem Claude-Abo (Pro oder Max) brauchst du keinen API-Schlüssel, und jeder Lauf geht vom Nutzungskontingent des Abos ab. Extra kostet er nur, wenn du für dein Abo die Zusatznutzung eingeschaltet hast.
 
 `--max-budget-usd` von Claude Code wirkt nur in Läufen ohne Fenster. In einer interaktiven Sitzung begrenzt vybz-langlauf deshalb die Arbeit pro Lauf:
 

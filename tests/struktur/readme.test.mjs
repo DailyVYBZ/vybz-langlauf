@@ -6,6 +6,11 @@ import { join } from 'node:path';
 import { PATTERNS, ROOT, readText } from './lib.mjs';
 
 const READMES = { 'README.md': 'Quick start', 'README.de.md': 'Schnellstart' };
+// D35: subscription sentence in the quick start and in the cost brake section.
+const SUBSCRIPTION = {
+  'README.md': { cost: 'Cost brake', sentence: /Claude subscription \(Pro or Max\)[^.]*no API key/ },
+  'README.de.md': { cost: 'Kostenbremse', sentence: /Claude-Abo \(Pro oder Max\)[^.]*(kein|keinen) API-Schlüssel/ },
+};
 const QUICK_START = [
   'claude plugin marketplace add DailyVYBZ/vybz-langlauf',
   'claude plugin install vybz-langlauf@dailyvybz',
@@ -51,6 +56,14 @@ for (const [file, quickTitle] of Object.entries(READMES)) {
   test(`${file}: headless example in full form with --max-turns and --max-budget-usd`, () => {
     const hit = fencedLines(readText(file)).find((l) => l.startsWith('claude -p "/vybz-langlauf:vybz-next"') && /--max-turns \d+/.test(l) && /--max-budget-usd \d/.test(l));
     assert.ok(hit, 'no headless vybz-next example with both limits');
+  });
+
+  test(`${file}: runs on a subscription without an API key (D35)`, () => {
+    const text = readText(file);
+    const { cost, sentence } = SUBSCRIPTION[file];
+    assert.match(section(text, quickTitle), sentence, 'quick start names the subscription and no API key');
+    assert.match(section(text, cost), sentence, `${cost} names the subscription and no API key`);
+    assert.ok(section(text, quickTitle).includes('`git init`'), 'quick start says that vybz-langlauf runs git init');
   });
 
   test(`${file}: before and after example, DailyVYBZ and license`, () => {

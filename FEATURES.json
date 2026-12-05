@@ -1,7 +1,7 @@
 {
   "project": "vybz-langlauf",
   "language": "de",
-  "current_stage": 2,
+  "current_stage": 3,
   "test_command": "node --test \"tests/struktur/*.test.mjs\"",
   "e2e_command": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
   "settings": {
@@ -196,7 +196,7 @@
       "stage": 3,
       "title": "Öffentliches Release 1.0.0",
       "acceptance": "Nur nach ausdrücklicher Freigabe des Inhabers: Die Git-Historie beginnt mit dem frischen Anfangs-Commit vom 04.12.2026 (D33), alle Commits tragen die neutrale noreply-Adresse, Hygiene-Test grün, alte Commits bei GitHub nicht mehr abrufbar; dann Repo öffentlich, Version 1.0.0 im Manifest, Git-Tag v1.0.0, Release-Notiz.",
-      "test": "node --test tests/release/release.test.mjs",
+      "test": "VYBZ_REMOTE=1 node --test tests/release/release.test.mjs",
       "passes": false,
       "attempts": 0,
       "verified_by": null

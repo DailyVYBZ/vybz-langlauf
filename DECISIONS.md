@@ -198,3 +198,26 @@ Grund: Die 14-Tage-Frist von awesome-claude-code (D29) läuft schon, während da
 - **Version** 0.2.0 nach D26.
 
 Grund: Die Wahl liegt beim Inhaber, und die Abnahme verlangt eine echte Aufnahme. Die Animation zeigt den Ablauf auf einen Blick, die Aufnahme belegt ihn.
+
+## Ergänzungen aus Stufe 3 (05.12.2026)
+
+### D35 Abo statt API
+
+Vorgabe des Inhabers mit dem GO für Stufe 3 am 05.12.2026: Alles, was DailyVYBZ entwickelt, soll mit einem Abo laufen und nicht über API-Kosten abgerechnet werden.
+- Alle Läufe von Stufe 1 und 2 liefen bereits über das Abo-Login (D31); nichts wurde über die API abgerechnet. Die USD-Zahlen im README sind die Kostenschätzung von Claude Code.
+- README auf Englisch und Deutsch nennen im Schnellstart und unter „Cost brake“/„Kostenbremse“: Das Plugin läuft mit einem Claude-Abo (Pro oder Max) und braucht keinen API-Schlüssel; mit Abo geht ein Lauf vom Nutzungskontingent ab. `tests/struktur/readme.test.mjs` prüft den Satz.
+- Beleg, dass `--max-budget-usd` auch mit Abo-Login greift (05.12.2026, Claude Code 2.1.336): Lauf ohne API-Schlüssel (apiKeySource „none“), `--model haiku`, `--max-budget-usd 0.0001`, Auftrag mit drei nacheinander zu lesenden Dateien. Ergebnis `error_max_budget_usd` („Reached maximum budget“) nach dem ersten Werkzeugaufruf; die zweite und dritte Datei wurden nicht mehr gelesen.
+- Im selben Zug nennt der Schnellstart, dass das Plugin in einem Ordner ohne Git-Repo `git init` ausführt (wie in den Skills beschrieben).
+
+Grund: Nutzer sollen ohne API-Schlüssel und ohne Zusatzkosten starten können, und die Kostenbremse muss für beide Anmeldearten stimmen.
+
+### D36 Weg zur Veröffentlichung
+
+Freigegeben mit dem Stufe-3-Plan am 05.12.2026.
+- **Alte Commits:** GitHub liefert die alten Commits aus der Zeit vor D33 noch über ihre Kennung aus, und die Aktivitätsliste des Repos zeigt sie samt Force-Push. Der Support entfernt laut Doku keine nicht sensiblen Daten. Deshalb wird das Repo vor dem Öffentlichschalten neu angelegt: altes Repo umbenennen, neues mit gleichem Namen anlegen, den lokalen `main` unverändert pushen, prüfen (alte Kennung 404, Aktivitätsliste nur neu, erster Commit vom 04.12.2026), erst dann das alte löschen. Jeder dieser Schritte braucht ein eigenes Ja des Inhabers. Die Frist von awesome-claude-code (D29) bleibt erhalten, weil deren Bot das Committer-Datum des ältesten Commits nimmt, nicht das Anlagedatum des Repos.
+- **Reihenfolge:** Neuanlegen vor dem ersten Speichern im Claude-Plugin-Portal, weil das Portal Repo und Icon beim ersten Speichern übernimmt. Danach Release 1.0.0 (Version, CHANGELOG-Daten, Tag `v1.0.0`, öffentlich, private Sicherheitsmeldungen, GitHub-Release), dann S3-04, Verzeichnis, weitere Listen, Ankündigung, awesome-claude-code frühestens 18.12.2026.
+- **Nachweise:** `release/einreichungen.md` und `release/ankuendigung.md` sind das öffentliche Protokoll (Status, Datum, Link). Die Entwurfstexte bleiben außerhalb des Repos, bis der Inhaber sie freigibt. Nach dem Abschicken kommt der eingereichte Text jeder Liste unter „Eingereichte Texte“ in `release/einreichungen.md`; so erfüllt S3-02 seine Abnahme, ohne dass unfreigegebene Entwürfe öffentlich werden. Der interne Rückmeldeweg (Triage liest GitHub-Issues) gehört nicht zu Stufe 3.
+- **SECURITY.md:** Sicherheitslücken werden privat über GitHub gemeldet; die privaten Sicherheitsmeldungen gibt es nur bei öffentlichen Repos und werden direkt nach dem Öffentlichschalten eingeschaltet.
+- **CHANGELOG:** Die Änderungen von Stufe 3 stehen bis zum Release-Tag unter `[Unreleased]`, weil der Manifest-Test die neueste Version gegen plugin.json prüft. Am Release-Tag wird daraus `[1.0.0]` mit dem Release-Datum, und 0.1.0 und 0.2.0 bekommen ihr internes Datum 2026-12-04.
+
+Grund: Öffentlich wird nur, was vorher geprüft ist, und keine Spur der alten Historie bleibt abrufbar.

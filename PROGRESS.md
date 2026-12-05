@@ -1,8 +1,8 @@
 # PROGRESS – vybz-langlauf
 
-## Stand (04.12.2026)
+## Stand (05.12.2026)
 
-- Stufe: **2 (Auftritt) abgenommen**. S2-01 bis S2-03 stehen auf `"passes": true`, bestätigt von einem unabhängigen Prüf-Agenten (3 von 3). Version 0.2.0. Stufe 1 ist seit 04.12.2026 abgenommen (15 von 15). **Stufe 3 wartet auf das GO des Inhabers.**
+- Stufe: **3 (Veröffentlichung) in Vorbereitung**. Stufe 2 (Auftritt) ist abgenommen. S2-01 bis S2-03 stehen auf `"passes": true`, bestätigt von einem unabhängigen Prüf-Agenten (3 von 3). Version 0.2.0. Stufe 1 ist seit 04.12.2026 abgenommen (15 von 15). Details unten unter „Stufe 3“.
 - Stufe 2 gebaut (D34):
   - README auf Englisch und Deutsch mit Kopfbanner C „Flutlichtloipe“ (hell und dunkel), Schnellstart in drei Befehlen, Vorher/Nachher, Lauf ohne Fenster
   - oben die Animation C „Taktschläge“ (`assets/demo.gif`), unten die echte Terminal-Aufnahme mit VHS (`assets/demo-terminal.gif`, Skript `assets/demo-terminal.tape`)
@@ -22,17 +22,28 @@
   - 16 von 16 Ende-zu-Ende-Tests grün über das Abo-Login (D31), darunter die Drei-Befehle-Probe (S1-15)
 - Vorbehalt aus D31: In den Testläufen lädt die persönliche CLAUDE.md des Rechners mit. Ein Lauf bei einem fremden Nutzer ohne diese Datei steht noch aus.
 
+## Stufe 3 (Veröffentlichung), Stand 05.12.2026
+
+- GO des Inhabers am 05.12.2026, Stufe-3-Plan am selben Tag freigegeben (D35, D36). Das GO deckt nur Vorbereitung; jeder öffentliche Schritt braucht ein eigenes Ja.
+- Vorbereitet (privat):
+  - README auf Englisch und Deutsch: läuft mit Claude-Abo ohne API-Schlüssel, Budgetgrenze greift auch beim Abo-Login (getestet, D35), Hinweis auf `git init`
+  - SECURITY.md, Release-Notiz `release/notes-1.0.0.md`, öffentliche Protokolle `release/einreichungen.md` und `release/ankuendigung.md`
+  - CHANGELOG-Einträge für 1.0.0 unter `[Unreleased]`
+  - Tests `tests/release/*.test.mjs`: 12 grün, 5 rot an den Release-Stellen (erwartet), 3 Remote-Prüfungen nur mit `VYBZ_REMOTE=1`
+- Geprüft: 100 Strukturtests grün; die drei `claude plugin validate`-Befehle mit Exit 0.
+- Befunde: GitHub liefert die alten Commits vor D33 noch aus, und die Aktivitätsliste zeigt sie. Deshalb wird das Repo vor dem Öffentlichschalten neu angelegt (D36). Das Icon liegt unter `plugin/.claude-plugin/icon.png` ohne Eintrag in plugin.json; `--profile directory` meldet dazu nichts. Ob das Portal es übernimmt, zeigt erst das erste Speichern dort.
+- S3-01 bis S3-04 bleiben auf `"passes": false`, bis die öffentlichen Schritte erledigt sind.
+
 ## Nächste Schritte
 
-1. GO des Inhabers für Stufe 3 abwarten, dann Stufe 3 im Plan-Modus planen.
-2. Vor dem Öffentlichschalten (S3-01): prüfen, dass alle Commits die noreply-Adresse tragen, und alte Commits bei GitHub entfernen lassen (D33). Private Sicherheitsmeldungen im Repo einschalten, damit „Report a vulnerability“ in CONTRIBUTING funktioniert.
-3. Hinweise aus der Abnahme von Stufe 2 für später: Tests prüfen das GIF nur über das Aufnahmeskript, die Issue-Formulare ohne YAML-Parser und die Vorher/Nachher-Zahlen gar nicht; CHANGELOG-Einträge bekommen ihr Datum erst mit der Veröffentlichung.
+1. Repo neu anlegen (umbenennen, neu anlegen, pushen, prüfen, altes löschen), je Schritt mit Ja des Inhabers, vor dem ersten Speichern im Plugin-Portal.
+2. Release 1.0.0: Version und CHANGELOG-Daten, Tag `v1.0.0`, öffentlich, private Sicherheitsmeldungen an, GitHub-Release mit `release/notes-1.0.0.md`; danach `VYBZ_REMOTE=1 node --test tests/release/release.test.mjs`.
+3. S3-04: `VYBZ_REMOTE=1 node --test tests/e2e/abnahme.test.mjs` gegen das öffentliche Repo. Danach Verzeichnis, weitere Listen und Ankündigung je mit Ja; awesome-claude-code frühestens 18.12.2026 durch den Inhaber.
+4. Hinweise aus der Abnahme von Stufe 2 für später: Tests prüfen das GIF nur über das Aufnahmeskript, die Issue-Formulare ohne YAML-Parser und die Vorher/Nachher-Zahlen gar nicht; CHANGELOG-Einträge bekommen ihr Datum erst mit der Veröffentlichung.
 
 ## Offene Fragen
 
-- Alte Commits bleiben bei GitHub über ihre Kennung abrufbar, bis GitHub aufräumt. Vor dem Öffentlichschalten: GitHub-Support um Entfernung bitten oder Repo neu anlegen (D33).
 - `reviewer_model` in `settings` hält das Prüfermodell nur fest. Der Prüfer läuft fest auf Sonnet (Frontmatter von `agents/verifier.md`). Ob der Wert später wirklich umschaltbar wird, ist offen für Stufe 2 oder später.
-- Plugin-Icon: Es wird nur beim allerersten Speichern oder Einreichen im Verzeichnis übernommen. `plugin.json` verweist nicht darauf; ob das Verzeichnis `.claude-plugin/icon.png` von selbst übernimmt, ist beim Einreichen (S3-02) zu prüfen.
 
 ## Verlauf
 
@@ -46,3 +57,4 @@
 | 04.12.2026 | D12 geändert: nur volle Befehlsform. Beispiel neu erzeugt, 16 von 16 Ende-zu-Ende-Tests grün, Nachprüfung 15 von 15. Stufe 1 abgenommen. |
 | 04.12.2026 | GO für Stufe 2. Frische Git-Historie angelegt (D33), alte Historie lokal gesichert. |
 | 04.12.2026 | Stufe 2: Designwahl Banner C, Icon A, Animation C, dazu echte VHS-Aufnahme (D34). 98 Strukturtests grün, unabhängige Abnahme 3 von 3, Version 0.2.0. |
+| 05.12.2026 | GO für Stufe 3 mit Vorgabe Abo statt API (D35), Stufe-3-Plan freigegeben (D36). Budgetgrenze mit Abo-Login getestet, alte Commits bei GitHub gefunden. Vorbereitung: README-Abo-Satz, SECURITY.md, Release-Notiz, Protokolle, Release-Tests. 100 Strukturtests grün. |

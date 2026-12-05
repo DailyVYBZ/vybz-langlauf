@@ -27,7 +27,7 @@ Then open Claude Code in your project folder and type:
 
 After the setup, `/vybz-langlauf:vybz-next` builds the next feature and `/vybz-langlauf:vybz-report` shows where the project stands. Claude Code names plugin commands with the plugin as prefix, so the full form works everywhere, in the terminal, in scripts and in headless runs.
 
-The plugin needs nothing besides Claude Code. Your project needs whatever its tests run on, such as Node.js or Python. Git is recommended: without it, vybz-langlauf keeps working but makes no commits.
+The plugin needs nothing besides Claude Code. It works with a Claude subscription (Pro or Max), no API key needed. Your project needs whatever its tests run on, such as Node.js or Python. Git is recommended: in a folder that is not a Git repository yet, vybz-langlauf runs `git init`; without Git installed it keeps working but makes no commits.
 
 ![Animation: the three setup commands and one /vybz-langlauf:vybz-next run](assets/demo.gif)
 
@@ -107,7 +107,7 @@ claude -p "/vybz-langlauf:vybz-next" --max-turns 40 --max-budget-usd 3
 - `--max-turns 40` limits the number of agentic turns.
 - `--max-budget-usd 3` stops the run once Claude Code's cost estimate reaches 3 US dollars.
 
-Both limits work only in this print mode. The estimate can differ from your bill, and a run can go slightly past the cap, so leave some headroom.
+Both limits work only in this print mode. The budget cap also stops runs on a subscription login: there the run counts against your plan's usage limits and is billed only if you turned on extra usage. With an API key the estimate can differ from your bill. Either way a run can go slightly past the cap, so leave some headroom.
 
 A headless run cannot ask you for permission, and calls that would need it are denied. Unless your settings already allow file edits, git and your test command, add the permissions on the command line. The plugin's own end-to-end tests use these:
 
@@ -124,6 +124,8 @@ claude -p "/vybz-langlauf:vybz-start A small Node.js CLI that counts lines, word
 To build more than one feature per run, raise `settings.features_per_run` in `FEATURES.json`.
 
 ## Cost brake
+
+vybz-langlauf runs on the login Claude Code already uses. With a Claude subscription (Pro or Max) you need no API key, and each run counts against your plan's usage limits. It costs extra only if you turned on extra usage for your plan.
 
 Claude Code's `--max-budget-usd` works only in headless runs. In an interactive session, vybz-langlauf limits the work per run instead:
 

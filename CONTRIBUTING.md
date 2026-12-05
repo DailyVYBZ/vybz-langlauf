@@ -72,7 +72,7 @@ claude plugin validate . --strict
 
 The first `validate` checks the plugin itself (manifest, skills, agent), the second the marketplace file.
 
-The end-to-end tests start real `claude -p` runs with your Claude Code login. Every run is capped with `--model sonnet`, `--max-turns` and `--max-budget-usd`, but together they still use real quota and take several minutes. They run only when `VYBZ_E2E` is set:
+The end-to-end tests start real `claude -p` runs with your Claude Code login. Every run is capped with `--model sonnet`, `--max-turns` and `--max-budget-usd`, but together they still use real quota (your subscription's usage limits, or API credits if you log in with an API key) and take several minutes. They run only when `VYBZ_E2E` is set:
 
 ```
 VYBZ_E2E=1 node --test --test-concurrency=1 "tests/e2e/*.test.mjs"
