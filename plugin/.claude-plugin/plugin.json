@@ -1,6 +1,6 @@
 {
   "name": "vybz-langlauf",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "long-run starter for Claude Code: three commands turn an idea into a spec, a feature list with tests and verified, locally committed progress over many sessions.",
   "author": {
     "name": "DailyVYBZ",

@@ -6,7 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-Stage 3: first public release. Becomes 1.0.0 on the release day.
+## [1.0.0] - 2026-12-05
+
+Stage 3: first public release.
 
 ### Added
 
@@ -17,8 +19,9 @@ Stage 3: first public release. Becomes 1.0.0 on the release day.
 
 - README in English and German: the plugin works with a Claude subscription (Pro or Max) and needs no API key; `--max-budget-usd` also stops runs on a subscription login.
 - README in English and German: in a folder that is not a Git repository yet, the plugin runs `git init`.
+- README in English and German: the verifier is described as unable to edit files instead of read-only, because it may run Bash.
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-04
 
 Stage 2: presentation.
 
@@ -29,7 +32,7 @@ Stage 2: presentation.
 - Plugin icon for the plugin directory.
 - CONTRIBUTING, issue forms for bug reports and feature requests, and this changelog.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-04
 
 First version: the core in stage 1.
 
@@ -45,4 +48,5 @@ First version: the core in stage 1.
 - Example `examples/wordcount-cli` with `before/` and `after/`.
 - Structure tests and end-to-end tests with `node:test`, without dependencies.
 
-[Unreleased]: https://github.com/DailyVYBZ/vybz-langlauf/commits/main
+[Unreleased]: https://github.com/DailyVYBZ/vybz-langlauf/compare/v1.0.0...main
+[1.0.0]: https://github.com/DailyVYBZ/vybz-langlauf/releases/tag/v1.0.0
