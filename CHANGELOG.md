@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- README banner: the elevation profile design replaces the floodlit trail.
+
 ## [1.0.0] - 2026-12-05
 
 Stage 3: first public release.

@@ -221,3 +221,10 @@ Freigegeben mit dem Stufe-3-Plan am 05.12.2026.
 - **CHANGELOG:** Die Änderungen von Stufe 3 stehen bis zum Release-Tag unter `[Unreleased]`, weil der Manifest-Test die neueste Version gegen plugin.json prüft. Am Release-Tag wird daraus `[1.0.0]` mit dem Release-Datum, und 0.1.0 und 0.2.0 bekommen ihr internes Datum 2026-12-04.
 
 Grund: Öffentlich wird nur, was vorher geprüft ist, und keine Spur der alten Historie bleibt abrufbar.
+
+### D37 Banner A statt C
+
+- **Wahl des Inhabers** vom 05.12.2026, nach dem Release 1.0.0: „als erstes a, der kontrollpfosten sieht bescheuert aus, zuletzt c“. Gelesen als Banner A „Höhenprofil“, Icon A „Bahn“ (Icon B „Kontrollposten“ abgelehnt), Animation C „Taktschläge“; vom Inhaber bestätigt. Ersetzt in D34 nur den Banner.
+- `assets/banner-light.svg` und `assets/banner-dark.svg` zeigen jetzt Banner A. Der Tag `v1.0.0` behält Banner C; weil sich am Plugin nichts ändert, gibt es keine neue Version.
+
+Grund: Die Wahl liegt beim Inhaber.
